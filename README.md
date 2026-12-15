@@ -71,8 +71,12 @@ cd jellyfish-systemdescriptor
 ```
 
 ## Run
-The command line interface is packaged by `jellyfish-packaging`; see
-[jellyfish-examples](jellyfish-examples) for running the Jellyfish CLI against example models.
+The command line interface is packaged by `jellyfish-packaging`. After building, run the Jellyfish CLI against the
+example models and regression tests in [jellyfish-examples](jellyfish-examples/README.md):
+```
+cd jellyfish-examples
+../gradlew build
+```
 
 ## Documentation site
 The documentation site under [docs](docs) is a Jekyll site. From `docs`, run `bundle install` and then
