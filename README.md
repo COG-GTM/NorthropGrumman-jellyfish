@@ -40,6 +40,44 @@ The [jellyfish-systemdescriptor-lang](https://github.com/NorthropGrumman/jellyfi
 project contains the default models and data types that are built into the language.  By default, all System Descriptor
 projects can reference elements in these projects. 
 
+# Getting Started
+
+## Prerequisites
+* JDK 8, 9, or 10 (the CI build uses Java 10; the Gradle 4.9 wrapper does not run on newer JDKs). Point `JAVA_HOME` at it.
+* Read access to the `northropgrumman/packages` GitHub Packages registry, which hosts the
+  `com.ngc.seaside:gradle.plugins` build plugins. Use a GitHub token with the `read:packages` scope, either in
+  `~/.gradle/gradle.properties`:
+  ```
+  gpr.user=<your GitHub username>
+  gpr.key=<your GitHub token>
+  ```
+  or as the `GITHUB_USERNAME` and `GITHUB_TOKEN` environment variables.
+
+## Build
+Each component is its own Gradle build, and later components consume earlier ones from the local Maven repository.
+Build and install all of them, in order, from the repository root:
+```
+./build-jellyfish.sh
+```
+This runs `clean build publishToMavenLocal` in each component. Pass other tasks to run those instead, for example
+`./build-jellyfish.sh build`.
+
+## Test
+Tests run as part of `build`. To test a single component after its upstream components are published to the local
+Maven repository:
+```
+cd jellyfish-systemdescriptor
+../gradlew test
+```
+
+## Run
+The command line interface is packaged by `jellyfish-packaging`; see
+[jellyfish-examples](jellyfish-examples) for running the Jellyfish CLI against example models.
+
+## Documentation site
+The documentation site under [docs](docs) is a Jekyll site. From `docs`, run `bundle install` and then
+`bundle exec jekyll serve`; see [docs/README.md](docs/README.md) for the Ruby setup.
+
 # Examples
 The [jellyfish-examples](https://github.com/NorthropGrumman/jellyfish/tree/master/jellyfish-examples) project
 contains various examples of both System Descriptor models and running the Jellyfish CLI.
