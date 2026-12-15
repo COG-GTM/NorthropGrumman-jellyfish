@@ -40,6 +40,49 @@ The [jellyfish-systemdescriptor-lang](https://github.com/NorthropGrumman/jellyfi
 project contains the default models and data types that are built into the language.  By default, all System Descriptor
 projects can reference elements in these projects. 
 
+# Getting Started
+
+## Prerequisites
+* JDK 8, 9, or 10 (the CI build uses Java 10; the Gradle 4.9 wrapper does not run on newer JDKs). Point `JAVA_HOME` at it.
+* Read access to the `northropgrumman/packages` GitHub Packages registry, which hosts the
+  `com.ngc.seaside:gradle.plugins` build plugins. Put a GitHub token with the `read:packages` scope in
+  `~/.gradle/gradle.properties`:
+  ```
+  gpr.user=<your GitHub username>
+  gpr.key=<your GitHub token>
+  ```
+  Every component reads these properties; the environment variable fallbacks differ between components.
+
+## Build
+Each component is its own Gradle build, and later components consume earlier ones from the local Maven repository.
+Build and install all of them, in order, from the repository root:
+```
+./build-jellyfish.sh
+```
+This runs `clean build publishToMavenLocal` in each component. Arguments replace those tasks; keep
+`publishToMavenLocal` in them so later components can find the ones built before them.
+
+## Test
+Tests run as part of `build`. To test a single component after its upstream components are published to the local
+Maven repository:
+```
+cd jellyfish-systemdescriptor
+../gradlew test
+```
+
+## Run
+The build puts the command line interface ZIP in `jellyfish-packaging/com.ngc.seaside.jellyfish/build/distributions`.
+Extract it, add its `bin` directory to your `PATH`, and check it works:
+```
+jellyfish help
+```
+See the [Jellyfish user guide](docs/books/jellyfish-user-guide/introduction-to-jellyfish.md) for the commands, and
+[jellyfish-examples](jellyfish-examples/README.md) for example models.
+
+## Documentation site
+The documentation site under [docs](docs) is a Jekyll site. From `docs`, run `bundle install` and then
+`bundle exec jekyll serve`; see [docs/README.md](docs/README.md) for the Ruby setup.
+
 # Examples
 The [jellyfish-examples](https://github.com/NorthropGrumman/jellyfish/tree/master/jellyfish-examples) project
 contains various examples of both System Descriptor models and running the Jellyfish CLI.
