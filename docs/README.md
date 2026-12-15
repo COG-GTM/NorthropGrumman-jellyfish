@@ -16,7 +16,7 @@ sudo yum groupinstall -y 'Development Tools'
 Next, install RVM and use RVM to install Ruby 3.3 (3.0 or above is required by the locked gems):
 ```
 curl -sSL https://rvm.io/mpapis.asc | gpg2 --import -
-curl -sSL get.rvm.io | bash -s stable
+curl -sSL get.rvm.io | bash -s master
 source ~/.rvm/scripts/rvm
 rvm install 3.3
 ```
