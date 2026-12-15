@@ -13,18 +13,18 @@ development tools first
 sudo yum groupinstall -y 'Development Tools'
 ```
 
-Next, install RVM and use RVM to install v2.5.0 of Ruby (2.5.0 or above is required by Jekyll):
+Next, install RVM and use RVM to install Ruby 3.0 (3.0 or above is required by the locked gems):
 ```
 curl -sSL https://rvm.io/mpapis.asc | gpg2 --import -
 curl -sSL get.rvm.io | bash -s stable
 source ~/.rvm/scripts/rvm
-rvm install 2.5.1
+rvm install 3.0
 ```
 
 Install and run Bundler to complete the setup.  Do this from the directory that contains the `Gemfile`.
 ```
 source ~/.rvm/scripts/rvm
-rvm use 2.5.1
+rvm use 3.0
 gem install bundler
 bundle install
 ```
@@ -33,7 +33,7 @@ bundle install
 Once the Jekyll gem is installed, clone this repository and run the following:
 ```
 source ~/.rvm/scripts/rvm
-rvm use 2.5.1
+rvm use 3.0
 bundle exec jekyll serve
 ```
 
