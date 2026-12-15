@@ -71,15 +71,13 @@ cd jellyfish-systemdescriptor
 ```
 
 ## Run
-The command line interface is packaged by `jellyfish-packaging`. The example models and regression tests in
-[jellyfish-examples](jellyfish-examples/README.md) run the Jellyfish CLI. That build resolves its plugins only from
-Maven Central and the local Maven repository, so after building Jellyfish also install
-`com.ngc.seaside:gradle.plugins` (version `seasidePluginsVersion` in `versions.gradle`) from the GitHub Packages
-registry into your local Maven repository. Then run:
+The build puts the command line interface ZIP in `jellyfish-packaging/com.ngc.seaside.jellyfish/build/distributions`.
+Extract it, add its `bin` directory to your `PATH`, and check it works:
 ```
-cd jellyfish-examples
-../gradlew build
+jellyfish help
 ```
+See the [Jellyfish user guide](docs/books/jellyfish-user-guide/introduction-to-jellyfish.md) for the commands, and
+[jellyfish-examples](jellyfish-examples/README.md) for example models.
 
 ## Documentation site
 The documentation site under [docs](docs) is a Jekyll site. From `docs`, run `bundle install` and then
