@@ -45,13 +45,13 @@ projects can reference elements in these projects.
 ## Prerequisites
 * JDK 8, 9, or 10 (the CI build uses Java 10; the Gradle 4.9 wrapper does not run on newer JDKs). Point `JAVA_HOME` at it.
 * Read access to the `northropgrumman/packages` GitHub Packages registry, which hosts the
-  `com.ngc.seaside:gradle.plugins` build plugins. Use a GitHub token with the `read:packages` scope, either in
+  `com.ngc.seaside:gradle.plugins` build plugins. Put a GitHub token with the `read:packages` scope in
   `~/.gradle/gradle.properties`:
   ```
   gpr.user=<your GitHub username>
   gpr.key=<your GitHub token>
   ```
-  or as the `GITHUB_USERNAME` and `GITHUB_TOKEN` environment variables.
+  Every component reads these properties; the environment variable fallbacks differ between components.
 
 ## Build
 Each component is its own Gradle build, and later components consume earlier ones from the local Maven repository.
@@ -59,8 +59,8 @@ Build and install all of them, in order, from the repository root:
 ```
 ./build-jellyfish.sh
 ```
-This runs `clean build publishToMavenLocal` in each component. Pass other tasks to run those instead, for example
-`./build-jellyfish.sh build`.
+This runs `clean build publishToMavenLocal` in each component. Arguments replace those tasks; keep
+`publishToMavenLocal` in them so later components can find the ones built before them.
 
 ## Test
 Tests run as part of `build`. To test a single component after its upstream components are published to the local
@@ -71,8 +71,11 @@ cd jellyfish-systemdescriptor
 ```
 
 ## Run
-The command line interface is packaged by `jellyfish-packaging`. After building, run the Jellyfish CLI against the
-example models and regression tests in [jellyfish-examples](jellyfish-examples/README.md):
+The command line interface is packaged by `jellyfish-packaging`. The example models and regression tests in
+[jellyfish-examples](jellyfish-examples/README.md) run the Jellyfish CLI. That build resolves its plugins only from
+Maven Central and the local Maven repository, so after building Jellyfish also install
+`com.ngc.seaside:gradle.plugins` (version `seasidePluginsVersion` in `versions.gradle`) from the GitHub Packages
+registry into your local Maven repository. Then run:
 ```
 cd jellyfish-examples
 ../gradlew build
