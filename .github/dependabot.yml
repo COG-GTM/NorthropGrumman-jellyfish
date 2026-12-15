@@ -3,6 +3,10 @@ updates:
   - package-ecosystem: gradle
     directories:
       - "/**"
+    # Regression baselines and test resources must match generated output, so Dependabot leaves them alone.
+    exclude-paths:
+      - "jellyfish-examples/regressions/**"
+      - "**/src/test/resources/**"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
