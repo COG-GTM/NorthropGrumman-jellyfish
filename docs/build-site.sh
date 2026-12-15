@@ -23,8 +23,10 @@
 
 # This script gets called from the Jenkinsfile.
 
+set -e
+
 source /etc/profile.d/rvm.sh
-rvm use 2.5.1
+rvm use 3.3
 bundle install
 mkdir -p ../build
 bundle exec jekyll build --destination ../build/site

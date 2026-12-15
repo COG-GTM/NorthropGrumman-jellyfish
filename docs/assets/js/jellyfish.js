@@ -55,7 +55,7 @@ function addClassesToSdLanguageExamples(rootElement) {
   	return $(element)
       .attr('class')
       .split(' ')
-      .findIndex(function(className) { return className.startsWith('language-'); }) < 0;
+      .findIndex(function(className) { return className.startsWith('language-') && className !== 'language-guess'; }) < 0;
   });
   
   $(sdElements).find('code span').each(function(i, element) {

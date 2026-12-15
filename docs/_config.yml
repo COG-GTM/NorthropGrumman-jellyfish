@@ -39,3 +39,7 @@ defaults:
       type: 'pages'
     values:
       layout: 'book'
+kramdown:
+  guess_lang: true
+  syntax_highlighter_opts:
+    default_lang: guess
